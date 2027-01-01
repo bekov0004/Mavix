@@ -198,7 +198,8 @@ const filteredKeys = computed(() => {
     if (k.toLowerCase().includes(query)) return true;
     return languages.value.some(lang => {
       const val = translations.value[lang][k];
-      return val && val.toLowerCase().includes(query);
+      // values can be arrays (e.g. message banks); search their joined text
+      return val && String(val).toLowerCase().includes(query);
     });
   });
 
@@ -210,8 +211,8 @@ const filteredKeys = computed(() => {
       valA = a.toLowerCase();
       valB = b.toLowerCase();
     } else {
-      valA = (translations.value[sortKey.value][a] || '').toLowerCase();
-      valB = (translations.value[sortKey.value][b] || '').toLowerCase();
+      valA = String(translations.value[sortKey.value][a] ?? '').toLowerCase();
+      valB = String(translations.value[sortKey.value][b] ?? '').toLowerCase();
     }
     if (valA < valB) return sortOrder.value === 'asc' ? -1 : 1;
     if (valA > valB) return sortOrder.value === 'asc' ? 1 : -1;
