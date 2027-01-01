@@ -13,6 +13,7 @@
   "scripts": {
     "gui:dev": "cd src/gui && npm run dev",
     "gui:build": "cd src/gui && npm run build",
+    "prepare": "cd src/gui && npm install && npm run build",
     "prepublishOnly": "npm run gui:build",
     "start": "node bin/cli.mjs",
     "test": "node --test test/automated/*.test.mjs",
